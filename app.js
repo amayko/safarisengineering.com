@@ -1,4 +1,4 @@
-// Safaris Engineering & Trading (safarisengineering.com) — Interactive & Motion Behavior
+// Safaris Engineering & Trading (safarisengineering.com) — 3D Motion, UI/UX Screen & Palette Logic
 
 const DIVISIONS = {
   civil: {
@@ -6,8 +6,8 @@ const DIVISIONS = {
     title: "Highways, Earthworks & Drainage Systems",
     description:
       "We engineer durable urban roads, feeder highways, culverts, and heavy civil foundations built to withstand high traffic loads and demanding terrain.",
-    image: "assets/hero_infrastructure.jpg",
-    imageAlt: "Newly paved multi-lane highway interchange",
+    image: "assets/civil_3d.jpg",
+    imageAlt: "Playful 3D miniature diorama of curved asphalt road, road roller, excavator, and bridge",
     scope: [
       "Asphalt & Gravel Road Paving",
       "Earthmoving, Grading & Sub-Base",
@@ -22,8 +22,8 @@ const DIVISIONS = {
     title: "Commercial, Residential & Industrial Structures",
     description:
       "From structural concrete frames to turnkey architectural finishing, our engineers deliver safe, code-compliant buildings on schedule and within budget.",
-    image: "assets/building_construction.jpg",
-    imageAlt: "Structural engineers reviewing building blueprints on site",
+    image: "assets/building_3d.jpg",
+    imageAlt: "Playful 3D miniature diorama of modern glass office tower, tower crane, and blueprints",
     scope: [
       "Reinforced Concrete Superstructures",
       "Commercial & Office Complexes",
@@ -38,8 +38,8 @@ const DIVISIONS = {
     title: "Global Procurement, Machinery & Freight Logistics",
     description:
       "Connecting international suppliers with local industry through dependable sourcing, customs coordination, industrial equipment import, and export trade.",
-    image: "assets/import_export.jpg",
-    imageAlt: "International shipping container terminal and cargo cranes",
+    image: "assets/trade_3d.jpg",
+    imageAlt: "Playful 3D miniature diorama of cargo ship, shipping containers, trucks, and global Earth globe",
     scope: [
       "Construction Machinery & Spare Parts",
       "Industrial & Building Raw Materials",
@@ -54,8 +54,8 @@ const DIVISIONS = {
     title: "Digital Printing, Billboards, 3D Signs & Branding",
     description:
       "Helping businesses stand out with commercial digital/offset printing, illuminated 3D signage, roadside billboards, vehicle wraps, and corporate stationery.",
-    image: "assets/advertising_media.jpg",
-    imageAlt: "Modern illuminated outdoor urban digital billboard",
+    image: "assets/print_3d.jpg",
+    imageAlt: "Playful 3D miniature diorama of large-format printing machine, billboard, and colorful brand swatches",
     scope: [
       "Digital, Offset & Large-Format Print",
       "Outdoor Billboards & 3D Lightboxes",
@@ -67,11 +67,24 @@ const DIVISIONS = {
   }
 };
 
+const PALETTES = {
+  vibrant: { label: "Safaris Pop", themeColor: "#007A43" },
+  sunburst: { label: "Adama Sunburst", themeColor: "#0F766E" },
+  cmyk: { label: "Print & Media CMYK", themeColor: "#0284C7" },
+  terracotta: { label: "Terracotta Horizon", themeColor: "#C2410C" }
+};
+
+const UIUX_SIDEBAR_MEDIA = {
+  "print-studio": { img: "assets/print_3d.jpg", caption: "3D Print & Signage Diorama" },
+  "project-tracker": { img: "assets/civil_3d.jpg", caption: "3D Civil & Construction View" },
+  "color-palettes": { img: "assets/hero_3d.jpg", caption: "3D All-Division Color World" }
+};
+
 const prefersReducedMotion =
   typeof window.matchMedia === "function" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Scroll Progress Bar, Header Elevation & Hero Image Parallax
+// Scroll Progress, Sticky Header & Hero Parallax
 const siteHeader = document.getElementById("site-header");
 const scrollProgress = document.getElementById("scroll-progress");
 const heroParallaxImg = document.getElementById("hero-parallax-img");
@@ -89,7 +102,7 @@ function updateScrollVisuals() {
     siteHeader.classList.toggle("scrolled", y > 24);
   }
   if (heroParallaxImg && !prefersReducedMotion && window.innerWidth >= 960) {
-    const shift = Math.min(18, Math.max(0, y * 0.045));
+    const shift = Math.min(14, Math.max(0, y * 0.035));
     heroParallaxImg.style.setProperty("--hero-parallax", `${shift.toFixed(1)}px`);
   } else if (heroParallaxImg) {
     heroParallaxImg.style.setProperty("--hero-parallax", "0px");
@@ -108,6 +121,21 @@ window.addEventListener(
   { passive: true }
 );
 updateScrollVisuals();
+
+// Subtle 3D Pointer Tilt on Hero Frame (Desktop pointer devices)
+const heroTiltCard = document.getElementById("hero-tilt-card");
+if (heroTiltCard && !prefersReducedMotion) {
+  heroTiltCard.addEventListener("mousemove", (e) => {
+    if (window.innerWidth < 960) return;
+    const rect = heroTiltCard.getBoundingClientRect();
+    const xRel = (e.clientX - rect.left) / rect.width - 0.5;
+    const yRel = (e.clientY - rect.top) / rect.height - 0.5;
+    heroTiltCard.style.transform = `perspective(1000px) rotateX(${(-yRel * 4.5).toFixed(2)}deg) rotateY(${(xRel * 5.5).toFixed(2)}deg)`;
+  });
+  heroTiltCard.addEventListener("mouseleave", () => {
+    heroTiltCard.style.transform = "";
+  });
+}
 
 // Active Nav Scroll-Spy
 const navLinks = document.querySelectorAll(".nav-link[data-section]");
@@ -183,7 +211,99 @@ if (menuBtn && mobileDrawer) {
   });
 }
 
-// Division Tabs with Sliding Indicator & Panel Cross-Fade
+// Vibrant Color Palette Switcher (synced across Hero Bar & UI/UX Screen)
+const paletteButtons = document.querySelectorAll("[data-palette-choice]");
+const activePaletteLabel = document.getElementById("uiux-active-palette-label");
+const metaThemeColor = document.getElementById("meta-theme-color");
+
+function applyPalette(key) {
+  const info = PALETTES[key];
+  if (!info) return;
+  document.documentElement.dataset.palette = key;
+  try {
+    localStorage.setItem("safaris_palette", key);
+  } catch (e) {}
+
+  paletteButtons.forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.paletteChoice === key);
+  });
+  if (activePaletteLabel) {
+    activePaletteLabel.textContent = `Palette: ${info.label}`;
+  }
+  if (metaThemeColor) {
+    metaThemeColor.setAttribute("content", info.themeColor);
+  }
+}
+
+paletteButtons.forEach((btn) => {
+  btn.addEventListener("click", () => applyPalette(btn.dataset.paletteChoice));
+});
+applyPalette(document.documentElement.dataset.palette || "vibrant");
+
+// Interactive UI/UX Screen Controls
+const uiuxNavBtns = document.querySelectorAll(".uiux-nav-btn");
+const uiuxViews = document.querySelectorAll(".uiux-view");
+const uiuxSidebarImg = document.getElementById("uiux-sidebar-img");
+const uiuxSidebarCaption = document.getElementById("uiux-sidebar-caption");
+
+uiuxNavBtns.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const screen = btn.dataset.screen;
+    uiuxNavBtns.forEach((b) => b.classList.toggle("active", b === btn));
+    uiuxViews.forEach((v) => v.classList.toggle("active", v.id === `view-${screen}`));
+
+    const media = UIUX_SIDEBAR_MEDIA[screen];
+    if (media && uiuxSidebarImg && uiuxSidebarCaption) {
+      uiuxSidebarImg.src = media.img;
+      uiuxSidebarCaption.textContent = media.caption;
+    }
+  });
+});
+
+// Print & Ad Studio Spec Configurator inside UI/UX Screen
+const specProductChips = document.querySelectorAll("#spec-product-chips .ui-chip");
+const specFinishChips = document.querySelectorAll("#spec-finish-chips .ui-chip");
+const specPreviewProduct = document.getElementById("spec-preview-product");
+const specPreviewSize = document.getElementById("spec-preview-size");
+const specPreviewFinish = document.getElementById("spec-preview-finish");
+const applySpecBtn = document.getElementById("apply-spec-to-form");
+
+let selectedSpecProduct = "Outdoor Billboard";
+let selectedSpecSize = "6 × 3 m Galvanized Frame";
+let selectedSpecFinish = "Weatherproof UV Ink";
+
+specProductChips.forEach((chip) => {
+  chip.addEventListener("click", () => {
+    specProductChips.forEach((c) => c.classList.toggle("active", c === chip));
+    selectedSpecProduct = chip.dataset.product;
+    selectedSpecSize = chip.dataset.size;
+    if (specPreviewProduct) specPreviewProduct.textContent = selectedSpecProduct;
+    if (specPreviewSize) specPreviewSize.textContent = `Format: ${selectedSpecSize}`;
+  });
+});
+
+specFinishChips.forEach((chip) => {
+  chip.addEventListener("click", () => {
+    specFinishChips.forEach((c) => c.classList.toggle("active", c === chip));
+    selectedSpecFinish = chip.dataset.finish;
+    if (specPreviewFinish) specPreviewFinish.textContent = selectedSpecFinish;
+  });
+});
+
+// Project Tracker Chips inside UI/UX Screen
+const trackerChips = document.querySelectorAll("#tracker-filter-chips .ui-chip");
+const milestoneCards = document.querySelectorAll(".milestone-card");
+trackerChips.forEach((chip) => {
+  chip.addEventListener("click", () => {
+    const f = chip.dataset.track;
+    trackerChips.forEach((c) => c.classList.toggle("active", c === chip));
+    milestoneCards.forEach((card) => {
+      card.style.display = f === "all" || card.dataset.trackCat === f ? "flex" : "none";
+    });
+  });
+});
+
+// Division Tabs with Sliding Indicator & Cross-Fade
 const tabsContainer = document.getElementById("division-tabs");
 const tabIndicator = document.getElementById("division-tab-indicator");
 const divisionTabs = Array.from(document.querySelectorAll(".division-tab"));
@@ -197,6 +317,7 @@ const divStandard = document.getElementById("div-standard");
 const divCtaBtn = document.getElementById("div-cta-btn");
 const inquirySelect = document.getElementById("inq-division");
 const divisionFieldWrap = document.getElementById("division-field-wrap");
+const scopeTextarea = document.getElementById("inq-scope");
 
 let activeDivisionKey = "civil";
 
@@ -223,9 +344,7 @@ function selectDivision(key, animate = true) {
     if (active) activeTabEl = tab;
   });
 
-  if (activeTabEl) {
-    syncTabIndicator(activeTabEl);
-  }
+  if (activeTabEl) syncTabIndicator(activeTabEl);
 
   divImage.src = data.image;
   divImage.alt = data.imageAlt;
@@ -259,18 +378,16 @@ divisionTabs.forEach((tab, index) => {
   });
 });
 
-// Position indicator once layout settles and on resize
 window.requestAnimationFrame(() => {
   const currentActive = divisionTabs.find((t) => t.classList.contains("active"));
   if (currentActive) syncTabIndicator(currentActive);
 });
 
 if ("ResizeObserver" in window && tabsContainer) {
-  const ro = new ResizeObserver(() => {
+  new ResizeObserver(() => {
     const currentActive = divisionTabs.find((t) => t.classList.contains("active"));
     if (currentActive) syncTabIndicator(currentActive);
-  });
-  ro.observe(tabsContainer);
+  }).observe(tabsContainer);
 } else {
   window.addEventListener("resize", () => {
     const currentActive = divisionTabs.find((t) => t.classList.contains("active"));
@@ -278,7 +395,7 @@ if ("ResizeObserver" in window && tabsContainer) {
   });
 }
 
-function jumpToInquiry(divisionValue) {
+function jumpToInquiry(divisionValue, prefillScopeText = "") {
   if (inquirySelect && divisionValue) {
     inquirySelect.value = divisionValue;
     if (divisionFieldWrap && !prefersReducedMotion) {
@@ -287,14 +404,22 @@ function jumpToInquiry(divisionValue) {
       divisionFieldWrap.classList.add("field-highlighted");
     }
   }
+  if (scopeTextarea && prefillScopeText) {
+    scopeTextarea.value = prefillScopeText;
+  }
   const contactSection = document.getElementById("contact");
   if (contactSection) {
     contactSection.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
   }
   const nameField = document.getElementById("inq-name");
-  if (nameField) {
-    nameField.focus({ preventScroll: true });
-  }
+  if (nameField) nameField.focus({ preventScroll: true });
+}
+
+if (applySpecBtn) {
+  applySpecBtn.addEventListener("click", () => {
+    const specSummary = `Print & Advertising Quote Request: ${selectedSpecProduct} (${selectedSpecSize}), Finish: ${selectedSpecFinish}.`;
+    jumpToInquiry("Printing & Advertising", specSummary);
+  });
 }
 
 if (divCtaBtn) {
@@ -305,11 +430,8 @@ document.querySelectorAll(".card-inquire-btn").forEach((btn) => {
   btn.addEventListener("click", () => jumpToInquiry(btn.dataset.inquireDivision));
 });
 
-// Footer division jump links
 document.querySelectorAll("[data-jump-division]").forEach((link) => {
-  link.addEventListener("click", () => {
-    selectDivision(link.dataset.jumpDivision, true);
-  });
+  link.addEventListener("click", () => selectDivision(link.dataset.jumpDivision, true));
 });
 
 // Portfolio Filter with Kinetic Re-Entry

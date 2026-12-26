@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-palette="vibrant">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Safaris Engineering &amp; Trading | safarisengineering.com</title>
   <meta name="description" content="Safaris Engineering &amp; Trading (safarisengineering.com) delivers turnkey road and civil works, building construction, general import and export, and printing and advertising from Adama, Ethiopia." />
-  <meta name="theme-color" content="#006837" />
+  <meta name="theme-color" content="#007A43" id="meta-theme-color" />
   <link rel="canonical" href="https://safarisengineering.com/" />
   <link rel="icon" type="image/png" href="assets/logo_mark.png" />
   <link rel="apple-touch-icon" href="assets/logo_mark.png" />
@@ -17,11 +17,11 @@
   <meta property="og:site_name" content="Safaris Engineering &amp; Trading" />
   <meta property="og:title" content="Safaris Engineering &amp; Trading | Road Works, Construction, Import/Export &amp; Printing" />
   <meta property="og:description" content="Turnkey road and civil infrastructure, commercial building construction, international import/export supply, and printing &amp; outdoor advertising — Adama, Ethiopia." />
-  <meta property="og:image" content="https://safarisengineering.com/assets/hero_infrastructure.jpg" />
+  <meta property="og:image" content="https://safarisengineering.com/assets/hero_3d.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Safaris Engineering &amp; Trading | safarisengineering.com" />
   <meta name="twitter:description" content="Road &amp; Civil Works · Building Construction · General Import &amp; Export · Printing &amp; Advertising." />
-  <meta name="twitter:image" content="https://safarisengineering.com/assets/hero_infrastructure.jpg" />
+  <meta name="twitter:image" content="https://safarisengineering.com/assets/hero_3d.jpg" />
 
   <script type="application/ld+json">
     {
@@ -56,7 +56,15 @@
     }
   </script>
 
-  <script>document.documentElement.classList.add("motion-ready");</script>
+  <script>
+    document.documentElement.classList.add("motion-ready");
+    try {
+      const savedPalette = localStorage.getItem("safaris_palette");
+      if (savedPalette && ["vibrant", "sunburst", "cmyk", "terracotta"].includes(savedPalette)) {
+        document.documentElement.dataset.palette = savedPalette;
+      }
+    } catch (e) {}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -91,7 +99,8 @@
         </a>
 
         <nav class="nav-links" aria-label="Primary Navigation">
-          <a href="#divisions" class="nav-link" data-section="divisions">Divisions</a>
+          <a href="#divisions" class="nav-link" data-section="divisions">3D Divisions</a>
+          <a href="#uiux-screen" class="nav-link" data-section="uiux-screen">UI/UX Screen</a>
           <a href="#projects" class="nav-link" data-section="projects">Capabilities</a>
           <a href="#about" class="nav-link" data-section="about">About Us</a>
           <a href="#contact" class="nav-link" data-section="contact">Contact</a>
@@ -110,7 +119,8 @@
       </div>
 
       <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation">
-        <a href="#divisions" class="nav-link mobile-nav-item">Divisions</a>
+        <a href="#divisions" class="nav-link mobile-nav-item">3D Divisions</a>
+        <a href="#uiux-screen" class="nav-link mobile-nav-item">UI/UX Screen</a>
         <a href="#projects" class="nav-link mobile-nav-item">Capabilities</a>
         <a href="#about" class="nav-link mobile-nav-item">About Us</a>
         <a href="#contact" class="nav-link mobile-nav-item">Contact</a>
@@ -137,9 +147,33 @@
             </p>
             <div class="hero-cta-row hero-stagger" style="--stagger: 3;">
               <a href="#contact" class="btn btn-primary" id="hero-quote-btn">Request a Quote</a>
-              <a href="#divisions" class="btn btn-outline" id="hero-divisions-btn">Explore Our 4 Divisions</a>
+              <a href="#uiux-screen" class="btn btn-amber" id="hero-uiux-btn">Explore Interactive UI/UX Screen</a>
             </div>
-            <div class="hero-facts hero-stagger" style="--stagger: 4;">
+
+            <!-- Live Vibrant Palette Bar -->
+            <div class="palette-bar hero-stagger" style="--stagger: 4;" role="group" aria-label="Vibrant Color Palettes">
+              <span class="palette-bar-label">Palette</span>
+              <div class="palette-swatches">
+                <button type="button" class="palette-dot active" data-palette-choice="vibrant" id="pal-btn-vibrant">
+                  <span class="swatch-chip" style="background: linear-gradient(135deg, #007A43 50%, #FF9800 50%);"></span>
+                  Safaris Pop
+                </button>
+                <button type="button" class="palette-dot" data-palette-choice="sunburst" id="pal-btn-sunburst">
+                  <span class="swatch-chip" style="background: linear-gradient(135deg, #0F766E 50%, #FF6B35 50%);"></span>
+                  Sunburst
+                </button>
+                <button type="button" class="palette-dot" data-palette-choice="cmyk" id="pal-btn-cmyk">
+                  <span class="swatch-chip" style="background: linear-gradient(135deg, #0284C7 50%, #E11D48 50%);"></span>
+                  Print CMYK
+                </button>
+                <button type="button" class="palette-dot" data-palette-choice="terracotta" id="pal-btn-terracotta">
+                  <span class="swatch-chip" style="background: linear-gradient(135deg, #C2410C 50%, #10B981 50%);"></span>
+                  Terracotta
+                </button>
+              </div>
+            </div>
+
+            <div class="hero-facts hero-stagger" style="--stagger: 5;">
               <div class="fact-item">
                 <strong>Turnkey Civil &amp; Roads</strong>
                 <span>Design, grading, asphalt paving &amp; drainage</span>
@@ -159,28 +193,28 @@
             </div>
           </div>
 
-          <div class="hero-media-card hero-media-enter">
+          <div class="hero-media-card hero-media-enter" id="hero-tilt-card">
             <div class="hero-media-frame">
-              <img src="assets/hero_infrastructure.jpg" alt="Modern asphalt highway interchange and commercial building complex" id="hero-parallax-img" />
+              <img src="assets/hero_3d.jpg" alt="Playful 3D miniature world of Safaris road works, modern tower, shipping cargo, and advertising billboard" id="hero-parallax-img" />
             </div>
             <div class="hero-media-caption">
               <span>safarisengineering.com · Adama, Ethiopia</span>
-              <span class="caption-accent">4 Integrated Divisions</span>
+              <span class="caption-accent">Playful 3D Ecosystem · 4 Divisions</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 4-Division Interactive Capabilities Section -->
+    <!-- 4-Division Interactive 3D Showcase Section -->
     <section id="divisions" class="section">
       <div class="container">
         <div class="section-header" data-reveal="up">
           <div>
-            <span class="kicker">Our Core Divisions</span>
+            <span class="kicker">Our Core Divisions · Playful 3D World</span>
             <h2 class="section-title">Four Integrated Pillars of Delivery</h2>
             <p class="section-lead">
-              Select a division below to review our scope of services, technical deliverables, and project readiness.
+              Select any division to explore its custom 3D miniature diorama, scope of work, and technical readiness.
             </p>
           </div>
         </div>
@@ -207,7 +241,7 @@
 
         <article class="division-panel" id="division-panel" aria-live="polite" data-reveal="scale" data-delay="140">
           <div class="division-img-wrap">
-            <img id="div-image" src="assets/hero_infrastructure.jpg" alt="Road and civil works infrastructure" />
+            <img id="div-image" src="assets/civil_3d.jpg" alt="Playful 3D isometric diorama of road and civil works machinery and bridge" />
           </div>
           <div class="division-content">
             <span class="kicker" id="div-kicker">Division 01 · Road &amp; Civil Works</span>
@@ -232,13 +266,202 @@
       </div>
     </section>
 
-    <!-- Capabilities & Project Showcase -->
+    <!-- Interactive UI/UX Screen Showcase -->
+    <section id="uiux-screen" class="section uiux-section">
+      <div class="container">
+        <div class="section-header" data-reveal="up">
+          <div>
+            <span class="kicker">Interactive UI/UX Screen</span>
+            <h2 class="section-title">Client Studio &amp; Project Command Screen</h2>
+            <p class="section-lead">
+              Preview print &amp; signage formats, track project phases across divisions, or test vibrant color palettes live across the site.
+            </p>
+          </div>
+        </div>
+
+        <div class="uiux-device-frame" data-reveal="scale" data-delay="80">
+          <div class="uiux-window-chrome">
+            <div class="window-dots" aria-hidden="true">
+              <span class="window-dot" style="background: #ff5f56;"></span>
+              <span class="window-dot" style="background: #ffbd2e;"></span>
+              <span class="window-dot" style="background: #27c93f;"></span>
+            </div>
+            <span class="window-url-pill">studio.safarisengineering.com</span>
+            <span class="window-status-pill" id="uiux-active-palette-label">Palette: Safaris Pop</span>
+          </div>
+
+          <div class="uiux-screen-body">
+            <aside class="uiux-sidebar" aria-label="UI/UX Screen Views">
+              <span class="uiux-sidebar-label">Interactive Screens</span>
+              <button type="button" class="uiux-nav-btn active" data-screen="print-studio" id="uiux-tab-print">
+                <strong>01 · Print &amp; Ad Studio</strong>
+                <span>Configure print &amp; signage specs</span>
+              </button>
+              <button type="button" class="uiux-nav-btn" data-screen="project-tracker" id="uiux-tab-tracker">
+                <strong>02 · Project Milestones</strong>
+                <span>Road, tower &amp; freight tracking</span>
+              </button>
+              <button type="button" class="uiux-nav-btn" data-screen="color-palettes" id="uiux-tab-palettes">
+                <strong>03 · Vibrant Color Palettes</strong>
+                <span>Switch full-site brand palettes</span>
+              </button>
+
+              <div class="uiux-mini-thumb">
+                <img src="assets/print_3d.jpg" alt="3D preview visual inside UI/UX screen" id="uiux-sidebar-img" />
+                <small id="uiux-sidebar-caption">3D Print &amp; Signage Diorama</small>
+              </div>
+            </aside>
+
+            <div class="uiux-stage">
+              <!-- Screen 01: Print & Ad Configurator -->
+              <div class="uiux-view active" id="view-print-studio">
+                <div class="uiux-view-grid">
+                  <div>
+                    <span class="kicker" style="margin-bottom: 6px;">Interactive Spec Builder</span>
+                    <h3 style="margin: 0 0 14px; font-size: 1.35rem;">Safaris Printing &amp; Advertising UI</h3>
+
+                    <span class="spec-group-label">1. Select Deliverable</span>
+                    <div class="chip-row" id="spec-product-chips">
+                      <button type="button" class="ui-chip active" data-product="Outdoor Billboard" data-size="6 × 3 m Galvanized Frame">Outdoor Billboard</button>
+                      <button type="button" class="ui-chip" data-product="Business Cards" data-size="90 × 54 mm (3mm Bleed)">Business Cards</button>
+                      <button type="button" class="ui-chip" data-product="3D Fascia Lightbox" data-size="Custom Acrylic + LED">3D Fascia Lightbox</button>
+                      <button type="button" class="ui-chip" data-product="Fleet Vehicle Wrap" data-size="Full Vinyl Cast Livery">Fleet Vehicle Wrap</button>
+                    </div>
+
+                    <span class="spec-group-label">2. Select Finish</span>
+                    <div class="chip-row" id="spec-finish-chips">
+                      <button type="button" class="ui-chip active" data-finish="Weatherproof UV Ink">UV Ink</button>
+                      <button type="button" class="ui-chip" data-finish="300 GSM Matte">300 GSM Matte</button>
+                      <button type="button" class="ui-chip" data-finish="High-Gloss Backlit">Gloss Backlit</button>
+                    </div>
+
+                    <button type="button" class="btn btn-primary" id="apply-spec-to-form">Apply Spec to Proposal Form &rarr;</button>
+                  </div>
+
+                  <div class="mockup-preview-stage">
+                    <div class="mockup-live-card">
+                      <div class="mockup-card-top">
+                        <strong style="font-size: 0.9rem; letter-spacing: 0.04em;">SAFARIS STUDIO</strong>
+                        <span class="mockup-badge" id="spec-preview-finish">Weatherproof UV Ink</span>
+                      </div>
+                      <h4 style="margin: 0 0 6px; font-size: 1.25rem;" id="spec-preview-product">Outdoor Billboard</h4>
+                      <p style="margin: 0 0 14px; font-size: 0.85rem; opacity: 0.92;" id="spec-preview-size">Format: 6 × 3 m Galvanized Frame</p>
+                      <div style="font-size: 0.78rem; opacity: 0.9; border-top: 1px solid rgba(255,255,255,0.22); padding-top: 10px;">
+                        safarisengineering.com · Adama, Abagada Bedatu
+                      </div>
+                    </div>
+                    <p style="margin: 0; font-size: 0.82rem; color: var(--slate);">
+                      Live mockup reflects the active vibrant color palette and transfers directly to your quotation brief.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Screen 02: Project Tracker UI -->
+              <div class="uiux-view" id="view-project-tracker">
+                <span class="kicker" style="margin-bottom: 6px;">Client Delivery View</span>
+                <h3 style="margin: 0 0 14px; font-size: 1.35rem;">Cross-Division Milestone Experience</h3>
+                <div class="chip-row" id="tracker-filter-chips">
+                  <button type="button" class="ui-chip active" data-track="all">All Workflows</button>
+                  <button type="button" class="ui-chip" data-track="civil">Civil &amp; Roads</button>
+                  <button type="button" class="ui-chip" data-track="building">Buildings</button>
+                  <button type="button" class="ui-chip" data-track="trade">Import &amp; Export</button>
+                </div>
+                <div class="milestone-list" id="milestone-list">
+                  <div class="milestone-card" data-track-cat="civil">
+                    <div>
+                      <strong style="display: block; font-size: 0.95rem;">Sub-Base Compaction &amp; Stormwater Culverts</strong>
+                      <span style="font-size: 0.82rem; color: var(--slate);">Division 01 · Road &amp; Civil Works — QA Inspected</span>
+                    </div>
+                    <span class="status-tag">Phase 1 Verified</span>
+                  </div>
+                  <div class="milestone-card" data-track-cat="building">
+                    <div>
+                      <strong style="display: block; font-size: 0.95rem;">Reinforced Concrete Core &amp; Curtain Wall Glazing</strong>
+                      <span style="font-size: 0.82rem; color: var(--slate);">Division 02 · Building Construction — Structural Audit</span>
+                    </div>
+                    <span class="status-tag amber">Active Fit-Out</span>
+                  </div>
+                  <div class="milestone-card" data-track-cat="trade">
+                    <div>
+                      <strong style="display: block; font-size: 0.95rem;">Heavy Machinery Shipment &amp; Customs Clearance</strong>
+                      <span style="font-size: 0.82rem; color: var(--slate);">Division 03 · General Import &amp; Export — Port Release</span>
+                    </div>
+                    <span class="status-tag">Dispatched to Site</span>
+                  </div>
+                  <div class="milestone-card" data-track-cat="civil">
+                    <div>
+                      <strong style="display: block; font-size: 0.95rem;">Final Asphalt Wearing Course, Curbs &amp; Signage</strong>
+                      <span style="font-size: 0.82rem; color: var(--slate);">Division 01 &amp; 04 · Joint Handover Package</span>
+                    </div>
+                    <span class="status-tag amber">Ready for Launch</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Screen 03: Vibrant Color Palettes UI -->
+              <div class="uiux-view" id="view-color-palettes">
+                <span class="kicker" style="margin-bottom: 6px;">Dynamic Brand System</span>
+                <h3 style="margin: 0 0 14px; font-size: 1.35rem;">Select a Vibrant Color Palette Live</h3>
+                <div class="palette-cards-grid">
+                  <button type="button" class="palette-studio-card active" data-palette-choice="vibrant">
+                    <div class="swatch-strip">
+                      <span style="background: #007A43;"></span>
+                      <span style="background: #00BFA5;"></span>
+                      <span style="background: #FF9800;"></span>
+                      <span style="background: #FF5A5F;"></span>
+                    </div>
+                    <strong style="display: block; font-size: 0.95rem; margin-bottom: 2px;">Safaris Pop (Signature)</strong>
+                    <span style="font-size: 0.8rem; color: var(--slate);">#007A43 · #00BFA5 · #FF9800 · #FF5A5F</span>
+                  </button>
+
+                  <button type="button" class="palette-studio-card" data-palette-choice="sunburst">
+                    <div class="swatch-strip">
+                      <span style="background: #0F766E;"></span>
+                      <span style="background: #F59E0B;"></span>
+                      <span style="background: #FF6B35;"></span>
+                      <span style="background: #EF4444;"></span>
+                    </div>
+                    <strong style="display: block; font-size: 0.95rem; margin-bottom: 2px;">Adama Sunburst</strong>
+                    <span style="font-size: 0.8rem; color: var(--slate);">#0F766E · #F59E0B · #FF6B35 · #EF4444</span>
+                  </button>
+
+                  <button type="button" class="palette-studio-card" data-palette-choice="cmyk">
+                    <div class="swatch-strip">
+                      <span style="background: #0284C7;"></span>
+                      <span style="background: #10B981;"></span>
+                      <span style="background: #F59E0B;"></span>
+                      <span style="background: #E11D48;"></span>
+                    </div>
+                    <strong style="display: block; font-size: 0.95rem; margin-bottom: 2px;">Print &amp; Media CMYK</strong>
+                    <span style="font-size: 0.8rem; color: var(--slate);">#0284C7 · #10B981 · #F59E0B · #E11D48</span>
+                  </button>
+
+                  <button type="button" class="palette-studio-card" data-palette-choice="terracotta">
+                    <div class="swatch-strip">
+                      <span style="background: #C2410C;"></span>
+                      <span style="background: #0EA5E9;"></span>
+                      <span style="background: #10B981;"></span>
+                      <span style="background: #F59E0B;"></span>
+                    </div>
+                    <strong style="display: block; font-size: 0.95rem; margin-bottom: 2px;">Terracotta Horizon</strong>
+                    <span style="font-size: 0.8rem; color: var(--slate);">#C2410C · #0EA5E9 · #10B981 · #F59E0B</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capabilities & Project Showcase (Real Field Execution Photography) -->
     <section id="projects" class="section section-stone">
       <div class="container">
         <div class="section-header" data-reveal="up">
           <div>
-            <span class="kicker">Capabilities Showcase</span>
-            <h2 class="section-title">Execution Across Sectors</h2>
+            <span class="kicker">Field Execution Showcase</span>
+            <h2 class="section-title">Real-World Capabilities Across Sectors</h2>
             <p class="section-lead">
               Representative project profiles demonstrating how our teams deliver from site mobilization to commercial launch.
             </p>
@@ -473,8 +696,8 @@
           <h4>Company</h4>
           <ul>
             <li><a href="#top">Home</a></li>
+            <li><a href="#uiux-screen">UI/UX Screen</a></li>
             <li><a href="#projects">Capabilities</a></li>
-            <li><a href="#about">About Safaris</a></li>
             <li><a href="#contact">Request Proposal</a></li>
           </ul>
         </div>
