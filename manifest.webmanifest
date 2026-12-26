@@ -1,0 +1,17 @@
+{
+  "name": "Safaris Engineering & Trading",
+  "short_name": "Safaris",
+  "start_url": "https://safarisengineering.com/",
+  "scope": "https://safarisengineering.com/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#006837",
+  "description": "Road & Civil Works, Building Construction, General Import & Export, and Printing & Advertising in Adama, Ethiopia.",
+  "icons": [
+    {
+      "src": "assets/logo_mark.png",
+      "sizes": "700x700",
+      "type": "image/png"
+    }
+  ]
+}
