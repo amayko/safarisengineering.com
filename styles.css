@@ -1716,7 +1716,14 @@ html.motion-ready .hero-media-enter {
   .advantage-grid,
   .contact-grid,
   .footer-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-copy-col,
+  .hero-media-card,
+  .division-content,
+  .uiux-stage {
+    min-width: 0;
   }
 
   .division-tabs {
@@ -1749,11 +1756,11 @@ html.motion-ready .hero-media-enter {
   .scope-list,
   .hero-facts,
   .palette-cards-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .division-tabs {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .hero-section {
@@ -1767,7 +1774,14 @@ html.motion-ready .hero-media-enter {
   }
 
   .palette-bar {
+    display: flex;
     border-radius: 14px;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .palette-swatches {
+    flex-wrap: wrap;
     width: 100%;
   }
 
