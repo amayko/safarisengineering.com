@@ -1,4 +1,4 @@
-// Safaris Engineering & Trading (safarisengineering.com) — Interactive Behavior
+// Safaris Engineering & Trading (safarisengineering.com) — Interactive & Motion Behavior
 
 const DIVISIONS = {
   civil: {
@@ -67,6 +67,104 @@ const DIVISIONS = {
   }
 };
 
+const prefersReducedMotion =
+  typeof window.matchMedia === "function" &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Scroll Progress Bar, Header Elevation & Hero Image Parallax
+const siteHeader = document.getElementById("site-header");
+const scrollProgress = document.getElementById("scroll-progress");
+const heroParallaxImg = document.getElementById("hero-parallax-img");
+let scrollTicking = false;
+
+function updateScrollVisuals() {
+  const y = window.scrollY || window.pageYOffset || 0;
+  const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  const progress = Math.min(1, Math.max(0, y / maxScroll));
+
+  if (scrollProgress) {
+    scrollProgress.style.transform = `scaleX(${progress.toFixed(4)})`;
+  }
+  if (siteHeader) {
+    siteHeader.classList.toggle("scrolled", y > 24);
+  }
+  if (heroParallaxImg && !prefersReducedMotion && window.innerWidth >= 960) {
+    const shift = Math.min(18, Math.max(0, y * 0.045));
+    heroParallaxImg.style.setProperty("--hero-parallax", `${shift.toFixed(1)}px`);
+  } else if (heroParallaxImg) {
+    heroParallaxImg.style.setProperty("--hero-parallax", "0px");
+  }
+  scrollTicking = false;
+}
+
+window.addEventListener(
+  "scroll",
+  () => {
+    if (!scrollTicking) {
+      window.requestAnimationFrame(updateScrollVisuals);
+      scrollTicking = true;
+    }
+  },
+  { passive: true }
+);
+updateScrollVisuals();
+
+// Active Nav Scroll-Spy
+const navLinks = document.querySelectorAll(".nav-link[data-section]");
+const spySections = Array.from(document.querySelectorAll("main section[id]"));
+
+if ("IntersectionObserver" in window && navLinks.length && spySections.length) {
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const id = entry.target.id;
+        navLinks.forEach((link) => {
+          link.classList.toggle("is-active", link.dataset.section === id);
+        });
+      });
+    },
+    { rootMargin: "-35% 0px -50% 0px", threshold: 0.01 }
+  );
+  spySections.forEach((sec) => {
+    if (sec.id !== "top") sectionObserver.observe(sec);
+  });
+}
+
+// Scroll Reveal Choreography
+const revealEls = document.querySelectorAll("[data-reveal]");
+
+function showElement(el) {
+  const delay = el.dataset.delay ? `${el.dataset.delay}ms` : "0ms";
+  el.style.setProperty("--reveal-delay", delay);
+  el.classList.add("is-visible");
+}
+
+if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+  revealEls.forEach(showElement);
+} else {
+  const revealObserver = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          showElement(entry.target);
+          obs.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.1, rootMargin: "0px 0px -24px 0px" }
+  );
+
+  revealEls.forEach((el) => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.96) {
+      showElement(el);
+    } else {
+      revealObserver.observe(el);
+    }
+  });
+}
+
 // Mobile Navigation Drawer
 const menuBtn = document.getElementById("mobile-menu-toggle");
 const mobileDrawer = document.getElementById("mobile-drawer");
@@ -85,8 +183,11 @@ if (menuBtn && mobileDrawer) {
   });
 }
 
-// Division Tabs
-const divisionTabs = document.querySelectorAll(".division-tab");
+// Division Tabs with Sliding Indicator & Panel Cross-Fade
+const tabsContainer = document.getElementById("division-tabs");
+const tabIndicator = document.getElementById("division-tab-indicator");
+const divisionTabs = Array.from(document.querySelectorAll(".division-tab"));
+const divisionPanel = document.getElementById("division-panel");
 const divImage = document.getElementById("div-image");
 const divKicker = document.getElementById("div-kicker");
 const divTitle = document.getElementById("div-title");
@@ -95,16 +196,36 @@ const divScope = document.getElementById("div-scope");
 const divStandard = document.getElementById("div-standard");
 const divCtaBtn = document.getElementById("div-cta-btn");
 const inquirySelect = document.getElementById("inq-division");
+const divisionFieldWrap = document.getElementById("division-field-wrap");
 
-function selectDivision(key) {
+let activeDivisionKey = "civil";
+
+function syncTabIndicator(targetTab) {
+  if (!tabsContainer || !tabIndicator || !targetTab) return;
+  tabsContainer.classList.add("has-indicator");
+  tabIndicator.style.width = `${targetTab.offsetWidth}px`;
+  tabIndicator.style.height = `${targetTab.offsetHeight}px`;
+  tabIndicator.style.transform = `translate3d(${targetTab.offsetLeft}px, ${targetTab.offsetTop}px, 0)`;
+}
+
+function selectDivision(key, animate = true) {
   const data = DIVISIONS[key];
   if (!data) return;
 
+  const changed = key !== activeDivisionKey;
+  activeDivisionKey = key;
+
+  let activeTabEl = null;
   divisionTabs.forEach((tab) => {
     const active = tab.dataset.division === key;
     tab.classList.toggle("active", active);
     tab.setAttribute("aria-selected", String(active));
+    if (active) activeTabEl = tab;
   });
+
+  if (activeTabEl) {
+    syncTabIndicator(activeTabEl);
+  }
 
   divImage.src = data.image;
   divImage.alt = data.imageAlt;
@@ -114,19 +235,61 @@ function selectDivision(key) {
   divScope.innerHTML = data.scope.map((item) => `<li>${item}</li>`).join("");
   divStandard.textContent = data.standard;
   divCtaBtn.dataset.targetDivision = data.selectValue;
+
+  if (animate && changed && divisionPanel && !prefersReducedMotion) {
+    divisionPanel.classList.remove("is-switching");
+    void divisionPanel.offsetWidth;
+    divisionPanel.classList.add("is-switching");
+  }
 }
 
-divisionTabs.forEach((tab) => {
-  tab.addEventListener("click", () => selectDivision(tab.dataset.division));
+divisionTabs.forEach((tab, index) => {
+  tab.addEventListener("click", () => selectDivision(tab.dataset.division, true));
+  tab.addEventListener("keydown", (e) => {
+    let nextIdx = null;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") nextIdx = (index + 1) % divisionTabs.length;
+    if (e.key === "ArrowLeft" || e.key === "ArrowUp") nextIdx = (index - 1 + divisionTabs.length) % divisionTabs.length;
+    if (e.key === "Home") nextIdx = 0;
+    if (e.key === "End") nextIdx = divisionTabs.length - 1;
+    if (nextIdx !== null) {
+      e.preventDefault();
+      divisionTabs[nextIdx].focus();
+      selectDivision(divisionTabs[nextIdx].dataset.division, true);
+    }
+  });
 });
+
+// Position indicator once layout settles and on resize
+window.requestAnimationFrame(() => {
+  const currentActive = divisionTabs.find((t) => t.classList.contains("active"));
+  if (currentActive) syncTabIndicator(currentActive);
+});
+
+if ("ResizeObserver" in window && tabsContainer) {
+  const ro = new ResizeObserver(() => {
+    const currentActive = divisionTabs.find((t) => t.classList.contains("active"));
+    if (currentActive) syncTabIndicator(currentActive);
+  });
+  ro.observe(tabsContainer);
+} else {
+  window.addEventListener("resize", () => {
+    const currentActive = divisionTabs.find((t) => t.classList.contains("active"));
+    if (currentActive) syncTabIndicator(currentActive);
+  });
+}
 
 function jumpToInquiry(divisionValue) {
   if (inquirySelect && divisionValue) {
     inquirySelect.value = divisionValue;
+    if (divisionFieldWrap && !prefersReducedMotion) {
+      divisionFieldWrap.classList.remove("field-highlighted");
+      void divisionFieldWrap.offsetWidth;
+      divisionFieldWrap.classList.add("field-highlighted");
+    }
   }
   const contactSection = document.getElementById("contact");
   if (contactSection) {
-    contactSection.scrollIntoView({ behavior: "smooth" });
+    contactSection.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
   }
   const nameField = document.getElementById("inq-name");
   if (nameField) {
@@ -145,11 +308,11 @@ document.querySelectorAll(".card-inquire-btn").forEach((btn) => {
 // Footer division jump links
 document.querySelectorAll("[data-jump-division]").forEach((link) => {
   link.addEventListener("click", () => {
-    selectDivision(link.dataset.jumpDivision);
+    selectDivision(link.dataset.jumpDivision, true);
   });
 });
 
-// Portfolio Filter
+// Portfolio Filter with Kinetic Re-Entry
 const filterBtns = document.querySelectorAll(".filter-btn");
 const projectCards = document.querySelectorAll(".project-card");
 
@@ -157,9 +320,17 @@ filterBtns.forEach((btn) => {
   btn.addEventListener("click", () => {
     const filter = btn.dataset.filter;
     filterBtns.forEach((b) => b.classList.toggle("active", b === btn));
+    let staggerIndex = 0;
     projectCards.forEach((card) => {
       const show = filter === "all" || card.dataset.category === filter;
       card.classList.toggle("hidden", !show);
+      card.classList.remove("card-entering");
+      if (show && !prefersReducedMotion) {
+        void card.offsetWidth;
+        card.style.animationDelay = `${staggerIndex * 65}ms`;
+        card.classList.add("card-entering");
+        staggerIndex += 1;
+      }
     });
   });
 });
@@ -186,6 +357,8 @@ if (inquiryForm) {
 
     if (!name || !contact || !scope) {
       formError.textContent = "Please fill in your name, contact detail, and project scope before submitting.";
+      formError.classList.remove("visible");
+      void formError.offsetWidth;
       formError.classList.add("visible");
       return;
     }

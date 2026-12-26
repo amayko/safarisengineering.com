@@ -56,6 +56,7 @@
     }
   </script>
 
+  <script>document.documentElement.classList.add("motion-ready");</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -81,7 +82,8 @@
   </div>
 
   <!-- Header -->
-  <header class="site-header">
+  <header class="site-header" id="site-header">
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
     <div class="container">
       <div class="nav-bar">
         <a href="#top" class="brand-link" aria-label="Safaris Engineering &amp; Trading Home">
@@ -89,10 +91,10 @@
         </a>
 
         <nav class="nav-links" aria-label="Primary Navigation">
-          <a href="#divisions" class="nav-link">Divisions</a>
-          <a href="#projects" class="nav-link">Capabilities</a>
-          <a href="#about" class="nav-link">About Us</a>
-          <a href="#contact" class="nav-link">Contact</a>
+          <a href="#divisions" class="nav-link" data-section="divisions">Divisions</a>
+          <a href="#projects" class="nav-link" data-section="projects">Capabilities</a>
+          <a href="#about" class="nav-link" data-section="about">About Us</a>
+          <a href="#contact" class="nav-link" data-section="contact">Contact</a>
         </nav>
 
         <div class="nav-actions">
@@ -127,17 +129,17 @@
       <div class="hero-pattern-accent" aria-hidden="true"></div>
       <div class="container">
         <div class="hero-grid">
-          <div>
-            <span class="kicker">Civil Works · Construction · Import/Export · Printing &amp; Advertising</span>
-            <h1 class="hero-title">Building Foundations. Moving Trade. Amplifying Presence.</h1>
-            <p class="hero-copy">
+          <div class="hero-copy-col">
+            <span class="kicker hero-stagger" style="--stagger: 0;">Civil Works · Construction · Import/Export · Printing &amp; Advertising</span>
+            <h1 class="hero-title hero-stagger" style="--stagger: 1;">Building Foundations. Moving Trade. Amplifying Presence.</h1>
+            <p class="hero-copy hero-stagger" style="--stagger: 2;">
               Safaris Engineering &amp; Trading unites road &amp; civil infrastructure, modern building construction, international import/export supply, and creative printing &amp; outdoor advertising from our Adama headquarters.
             </p>
-            <div class="hero-cta-row">
+            <div class="hero-cta-row hero-stagger" style="--stagger: 3;">
               <a href="#contact" class="btn btn-primary" id="hero-quote-btn">Request a Quote</a>
               <a href="#divisions" class="btn btn-outline" id="hero-divisions-btn">Explore Our 4 Divisions</a>
             </div>
-            <div class="hero-facts">
+            <div class="hero-facts hero-stagger" style="--stagger: 4;">
               <div class="fact-item">
                 <strong>Turnkey Civil &amp; Roads</strong>
                 <span>Design, grading, asphalt paving &amp; drainage</span>
@@ -157,9 +159,9 @@
             </div>
           </div>
 
-          <div class="hero-media-card">
+          <div class="hero-media-card hero-media-enter">
             <div class="hero-media-frame">
-              <img src="assets/hero_infrastructure.jpg" alt="Modern asphalt highway interchange and commercial building complex" />
+              <img src="assets/hero_infrastructure.jpg" alt="Modern asphalt highway interchange and commercial building complex" id="hero-parallax-img" />
             </div>
             <div class="hero-media-caption">
               <span>safarisengineering.com · Adama, Ethiopia</span>
@@ -173,7 +175,7 @@
     <!-- 4-Division Interactive Capabilities Section -->
     <section id="divisions" class="section">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header" data-reveal="up">
           <div>
             <span class="kicker">Our Core Divisions</span>
             <h2 class="section-title">Four Integrated Pillars of Delivery</h2>
@@ -183,7 +185,8 @@
           </div>
         </div>
 
-        <div class="division-tabs" role="tablist" aria-label="Company Divisions">
+        <div class="division-tabs" id="division-tabs" role="tablist" aria-label="Company Divisions" data-reveal="up" data-delay="80">
+          <span class="division-tab-indicator" id="division-tab-indicator" aria-hidden="true"></span>
           <button type="button" role="tab" aria-selected="true" id="tab-civil" class="division-tab active" data-division="civil">
             <span class="division-tab-num">01 / INFRASTRUCTURE</span>
             <span class="division-tab-label">Road &amp; Civil Works</span>
@@ -202,7 +205,7 @@
           </button>
         </div>
 
-        <article class="division-panel" id="division-panel" aria-live="polite">
+        <article class="division-panel" id="division-panel" aria-live="polite" data-reveal="scale" data-delay="140">
           <div class="division-img-wrap">
             <img id="div-image" src="assets/hero_infrastructure.jpg" alt="Road and civil works infrastructure" />
           </div>
@@ -232,7 +235,7 @@
     <!-- Capabilities & Project Showcase -->
     <section id="projects" class="section section-stone">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header" data-reveal="up">
           <div>
             <span class="kicker">Capabilities Showcase</span>
             <h2 class="section-title">Execution Across Sectors</h2>
@@ -250,7 +253,7 @@
         </div>
 
         <div class="projects-grid" id="projects-grid">
-          <article class="project-card" data-category="civil">
+          <article class="project-card" data-category="civil" data-reveal="up" data-delay="0">
             <div class="project-thumb">
               <img src="assets/hero_infrastructure.jpg" alt="Multi-lane asphalt highway corridor" />
             </div>
@@ -265,7 +268,7 @@
             </div>
           </article>
 
-          <article class="project-card" data-category="building">
+          <article class="project-card" data-category="building" data-reveal="up" data-delay="100">
             <div class="project-thumb">
               <img src="assets/building_construction.jpg" alt="Engineers inspecting commercial building structure" />
             </div>
@@ -280,7 +283,7 @@
             </div>
           </article>
 
-          <article class="project-card" data-category="trade">
+          <article class="project-card" data-category="trade" data-reveal="up" data-delay="160">
             <div class="project-thumb">
               <img src="assets/import_export.jpg" alt="International shipping container port logistics" />
             </div>
@@ -295,7 +298,7 @@
             </div>
           </article>
 
-          <article class="project-card" data-category="advertising">
+          <article class="project-card" data-category="advertising" data-reveal="up" data-delay="220">
             <div class="project-thumb">
               <img src="assets/advertising_media.jpg" alt="Illuminated outdoor digital billboard along city avenue" />
             </div>
@@ -318,7 +321,7 @@
       <div class="advantage-pattern" aria-hidden="true"></div>
       <div class="container">
         <div class="advantage-grid">
-          <div class="advantage-brand-box">
+          <div class="advantage-brand-box" data-reveal="left">
             <img src="assets/logo_mark.png" alt="Safaris Engineering &amp; Trading Emblem" />
             <p class="advantage-quote">“One partner to import your materials, pave the access road, raise the building, and launch your brand.”</p>
             <p style="margin: 0; color: var(--slate); font-size: 0.9375rem;">
@@ -327,15 +330,15 @@
           </div>
 
           <div class="advantage-pillars">
-            <div class="pillar-row">
+            <div class="pillar-row" data-reveal="up" data-delay="80">
               <h3>01 · Single-Source Accountability</h3>
               <p>Civil crews, structural engineers, procurement officers, and print/media fabricators coordinate under one unified management team.</p>
             </div>
-            <div class="pillar-row">
+            <div class="pillar-row" data-reveal="up" data-delay="160">
               <h3>02 · Direct Global Sourcing Advantage</h3>
               <p>Our import/export division secures reliable heavy machinery, steel hardware, and finishing inputs without middleman bottlenecks.</p>
             </div>
-            <div class="pillar-row">
+            <div class="pillar-row" data-reveal="up" data-delay="240">
               <h3>03 · Built for Visibility &amp; Compliance</h3>
               <p>Every project maintains full PPE site safety standards and delivers high-contrast signage, printing, and corporate presentation polish.</p>
             </div>
@@ -347,7 +350,7 @@
     <!-- Contact & Proposal Section -->
     <section id="contact" class="section">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header" data-reveal="up">
           <div>
             <span class="kicker">Start a Project</span>
             <h2 class="section-title">Request a Bid or Consultation</h2>
@@ -358,7 +361,7 @@
         </div>
 
         <div class="contact-grid">
-          <aside class="contact-info-card">
+          <aside class="contact-info-card" data-reveal="up" data-delay="60">
             <h3 style="margin: 0 0 8px; font-size: 1.25rem;">Safaris Head Office</h3>
             <p style="margin: 0; color: var(--slate); font-size: 0.9375rem;">
               Available for public/private tenders, direct supply inquiries, and printing &amp; outdoor media bookings.
@@ -388,7 +391,7 @@
             </div>
           </aside>
 
-          <div class="contact-form-card">
+          <div class="contact-form-card" data-reveal="up" data-delay="140">
             <div id="form-error" class="form-error" role="alert"></div>
 
             <form id="inquiry-form" novalidate>
@@ -405,7 +408,7 @@
                   <label for="inq-contact">Email or Phone Number *</label>
                   <input type="text" id="inq-contact" name="contact" placeholder="name@company.com or +251..." required />
                 </div>
-                <div class="field">
+                <div class="field" id="division-field-wrap">
                   <label for="inq-division">Primary Division *</label>
                   <select id="inq-division" name="division" required>
                     <option value="Road &amp; Civil Works">Road &amp; Civil Works</option>
