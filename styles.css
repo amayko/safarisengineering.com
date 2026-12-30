@@ -384,6 +384,11 @@ img {
   margin-bottom: 10px;
 }
 
+.sidebar-sub-line a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
 .sidebar-palette-row {
   display: flex;
   align-items: center;
@@ -500,7 +505,7 @@ img {
 .filter-tabs {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   flex-wrap: wrap;
 }
 
@@ -508,10 +513,11 @@ img {
   border: 1px solid transparent;
   background: transparent;
   color: var(--slate);
-  font-size: 0.76rem;
+  font-size: 0.73rem;
   font-weight: 600;
-  padding: 4px 10px;
+  padding: 4px 7px;
   border-radius: 7px;
+  white-space: nowrap;
   cursor: pointer;
   transition: background-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
 }
@@ -636,6 +642,8 @@ img {
   font-weight: 700;
   padding: 2px 8px;
   border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
   background: var(--emerald-soft);
   color: var(--emerald-dark);
 }

@@ -249,10 +249,10 @@ const QUEUE_ITEMS = [
     sectorTag: "Print & Press",
     standard: "Standard: 300 DPI Offset & Wide-Format Press",
     selectDivision: "Printing & Advertising",
-    img3d: "assets/print_3d.jpg",
-    imgPhoto: "assets/advertising_media.jpg",
-    caption3d: "Playful 3D Diorama · Wide-Format Press, Color Swatches & Rollers",
-    captionPhoto: "Production Output · High-Impact Urban Brand Campaign",
+    img3d: "assets/branding_3d.jpg",
+    imgPhoto: "assets/fleet_branding.jpg",
+    caption3d: "Playful 3D Studio · Stacked Business Cards, Swatches, Brochures & Fleet Van",
+    captionPhoto: "Branded Identity · Corporate Fleet Vehicle Decal & Packaging Design",
     description:
       "In-house Safaris Printing & Advertising studio producing 90x54mm business cards, A4 letterheads, corporate brochures, wide-format vinyl banners, vehicle fleet livery, and branded PPE/merchandise.",
     scope: [
@@ -535,6 +535,7 @@ const formError = document.getElementById("form-error");
 const formSuccess = document.getElementById("form-success");
 const successSummary = document.getElementById("success-summary");
 const mailtoBriefBtn = document.getElementById("mailto-brief-btn");
+const waBriefBtn = document.getElementById("wa-brief-btn");
 const copyBriefBtn = document.getElementById("copy-brief-btn");
 const resetFormBtn = document.getElementById("reset-form-btn");
 let lastBriefText = "";
@@ -572,7 +573,11 @@ if (inquiryForm) {
       mailtoBriefBtn.href = `mailto:safarisering@gmail.com?subject=${subject}&body=${body}`;
     }
 
-    successSummary.textContent = `Prepared ${refId} for ${name} (${division}). Send to safarisering@gmail.com or copy below.`;
+    if (waBriefBtn) {
+      waBriefBtn.href = `https://wa.me/251954567474?text=${encodeURIComponent(lastBriefText)}`;
+    }
+
+    successSummary.textContent = `Prepared ${refId} for ${name} (${division}). Send via Email, WhatsApp, or copy below.`;
     formSuccess.classList.add("visible");
   });
 }
